@@ -49,12 +49,12 @@ def make_label(output_file: str, name: str, style: str, abv: float, ibu: int, gu
     lbl.save(output_file)
 
 os.chdir("labels")
-make_label(output_file="graybeard_2026.png",
-            name="Greybeard's Choice",
-            style="IPA", 
-            abv=5.8,
-            ibu=46,
+make_label(output_file="german_immigrant_2026.png",
+            name="German Immigrant",
+            style="Pseudo-Pilsner (Blonde Ale)", 
+            abv=3.9,
+            ibu=17,
             guest_recipe=False,
-            brew_date="05/23/2026",
-            flavor_text="Beloved of Elder Lisenbee\nBrewed Annually for Father's Day",
-            url="https://jlisenbee.github.io/LisenbeeCellars/#GraybeardsChoice")
+            brew_date="9/12/2026",
+            flavor_text="Double the flavor in half the time.",
+            url="https://jlisenbee.github.io/LisenbeeCellars/#GermanImmigrant")
