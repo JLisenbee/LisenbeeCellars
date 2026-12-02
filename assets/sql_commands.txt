@@ -1,0 +1,86 @@
+INSERT INTO recipes (recipe_id, name, style, guest_recipe, flavor_text)
+VALUES
+(0, 'Whispering Woods', 'American Amber Ale', FALSE, 'Through the endless cycle of seasons, the trees always remain to remember.'),
+(1, 'Mildly Interesting', 'Dark Mild', FALSE, 'A Refined "Session" Rather than a common "Crusher". But we''re not your dad, do what you want.'),
+(2, 'Graybeards Choice', 'IPA', FALSE, 'An Annual Request of Elder Lisenbee, and his most favored brew from the Lisenbee Basement.'),
+(3, 'Elderstone Porter', 'American Porter', FALSE, 'Sometimes brewers need time to age to improve, just as their beers do.');
+
+
+INSERT INTO brews (recipe_id, brew_id, brew_date, abv_target, abv_actual, ibu_target, ibu_actual, og_target, og_actual, fg_target, fg_actual, yeast, mash_temp)
+VALUES
+(0, 0, '1/17/2026', 5.5, 5.8, 36, 36, 1.053, 1.055, 1.011, 1.011, 'US-05', 152),
+(1, 0, '11/11/2025', 3.7, 3.8, 16, 16, 1.038, 1.040, 1.010, 1.011, 'S-04', 154),
+(2, 0, '5/18/2025', 6.7, 6.0, 49, 49, 1.063, 1.059, 1.012, 1.013, 'US-05', 150),
+(2, 1, '5/23/2026', 6.8, 5.8, 46, 46, 1.066, 1.050, 1.014, 1.006, 'US-05', 154),
+(3, 0, '4/13/2026', 6.4, 6.2, 36, 36, 1.059, 1.055, 1.013, 1.011, 'US-05', 156);
+
+
+INSERT INTO grains (recipe_id, brew_id, grain_name, percent)
+VALUES
+(0, 0, 'Maris Otter', 69.2),
+(0, 0, 'Munich', 15.4),
+(0, 0, 'Crystal 40', 7.7),
+(0, 0, 'Crystal 60', 3.9),
+(0, 0, 'Amber Malt', 3.9);
+
+INSERT INTO grains (recipe_id, brew_id, grain_name, percent)
+VALUES
+(1, 0, 'Maris Otter', 77.8),
+(1, 0, 'Biscuit Malt', 5.6),
+(1, 0, 'Carafa Special I', 5.6),
+(1, 0, 'Chocolate Rye', 5.6),
+(1, 0, 'Rye Malt', 5.6);
+
+INSERT INTO grains (recipe_id, brew_id, grain_name, percent)
+VALUES
+(2, 0, '2-Row Briess', 80.0),
+(2, 0, 'Flaked Oats', 10.0),
+(2, 0, 'Wheat Malt', 10.0);
+
+INSERT INTO grains (recipe_id, brew_id, grain_name, percent)
+VALUES
+(2, 1, '2-Row Briess', 73.3),
+(2, 1, 'Flaked Oats', 13.3),
+(2, 1, 'Wheat Malt', 13.3);
+
+INSERT INTO grains (recipe_id, brew_id, grain_name, percent)
+VALUES
+(3, 0, 'Bear Branch Pale', 71.4),
+(3, 0, 'Flaked Oats', 14.3),
+(3, 0, 'Crystal 60', 7.1),
+(3, 0, 'Chocolate Malt', 7.1);
+
+
+INSERT INTO hops (recipe_id, brew_id, hop_name, time, amount)
+VALUES
+(0, 0, 'Magnum', 60, '26.9 IBU'),
+(0, 0, 'Centennial', 15, '8.8 IBU'),
+(0, 0, 'Willamette', 0, '5.33 g/gal');
+
+INSERT INTO hops (recipe_id, brew_id, hop_name, time, amount)
+VALUES
+(1, 0, 'Magnum', 60, '15.8 IBU');
+
+INSERT INTO hops (recipe_id, brew_id, hop_name, time, amount)
+VALUES
+(2, 0, 'Magnum', 60, '7.5 IBU'),
+(2, 0, 'Citra', 60, '13.7 IBU'),
+(2, 0, 'Citra', 30, '15.1 IBU'),
+(2, 0, 'Citra', 15, '12.5 IBU'),
+(2, 0, 'Citra', 0, '5 g/gal'),
+(2, 0, 'Citra', 4, 'DH 14 g/gal');
+
+INSERT INTO hops (recipe_id, brew_id, hop_name, time, amount)
+VALUES
+(2, 1, 'Magnum', 60, '14.4 IBU'),
+(2, 1, 'Citra', 60, '11.5 IBU'),
+(2, 1, 'Citra', 30, '12.2 IBU'),
+(2, 1, 'Citra', 15, '10 IBU'),
+(2, 1, 'Citra', 0, '5 g/gal'),
+(2, 1, 'Citra', 4, 'DH 14 g/gal');
+
+INSERT INTO hops (recipe_id, brew_id, hop_name, time, amount)
+VALUES
+(3, 0, 'Magnum', 60, '31.1 IBU'),
+(3, 0, 'Willamette', 10, '4.4 IBU'),
+(3, 0, 'Willamette', 0, '4.67 g/gal');
