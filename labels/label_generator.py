@@ -48,13 +48,12 @@ def make_label(output_file: str, name: str, style: str, abv: float, ibu: int, gu
 
     lbl.save(output_file)
 
-os.chdir("labels")
-make_label(output_file="german_immigrant_2026.png",
-            name="German Immigrant",
-            style="Pseudo-Pilsner (Blonde Ale)", 
-            abv=3.9,
-            ibu=17,
+make_label(output_file="lamplight_2026.png",
+            name="Lamplight",
+            style="Brown Ale",
+            abv=5.9,
+            ibu=25,
             guest_recipe=False,
-            brew_date="9/12/2026",
-            flavor_text="Double the flavor in half the time.",
-            url="https://jlisenbee.github.io/LisenbeeCellars/#GermanImmigrant")
+            brew_date="10/12/2026",
+            flavor_text="Cozy and toasty, for when that first Autumn chill hits the air.",
+            url="https://jlisenbee.github.io/LisenbeeCellars/#Lamplight")

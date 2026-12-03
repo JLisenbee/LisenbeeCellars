@@ -1,10 +1,52 @@
 use rusqlite;
-fn main() {
-    let connection = rusqlite::Connection::open("assets/db.sql").unwrap();
-    println!("All Done!")
+
+struct Grain {
+
+}
+struct HopAddition {
+
+}
+struct Brew {
+    recipe_id: i32,
+    brew_id: i32,
+    brew_date: String,
+    abv_target: f32,
+    abv_actual: f32,
+    ibu_target: f32,
+    ibu_actual: f32,
+    og_target: f32,
+    og_actual: f32,
+    fg_target: f32,
+    fg_actual: f32,
+    yeast: String,
+    mash_temp: f32,
+    grain_bill: Vec<Grain>,
+    hops: Vec<HopAddition>
+}
+struct Recipe {
+    recipe_id: i32,
+    name: String,
+    style: String,
+    guest_recipe: bool,
+    flavor_text: String,
+    brews: Vec<Brew>
 }
 
-fn build_recipe_db(connection: rusqlite::Connection) {
+fn main() {
+    init_structs_from_sql()
+}
+
+fn init_structs_from_sql() {
+    let connection = rusqlite::Connection::open("assets/db.sql").unwrap();
+
+    // Get recipes from the db
+    connection.execute("SELECT * FROM recipes",());
+}
+
+fn build_recipe_db() {
+
+    let connection = rusqlite::Connection::open("assets/db.sql").unwrap();
+
     connection.execute(
         "CREATE TABLE recipes (
             recipe_id   INTEGER NOT NULL,
@@ -62,4 +104,7 @@ fn build_recipe_db(connection: rusqlite::Connection) {
         );",
         (),
     );
+
+    connection.close().unwrap();
+
 }
