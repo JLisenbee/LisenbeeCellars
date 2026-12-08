@@ -1,11 +1,25 @@
+mod ui_handler;
+mod data_handler;
+
 use rusqlite;
+use yew::prelude::*;
 
+#[derive(Clone)]
 struct Grain {
-
+    recipe_id: i32,
+    brew_id: i32,
+    grain_name: String,
+    percent: f32,
 }
+#[derive(Clone)]
 struct HopAddition {
-
+    recipe_id: i32,
+    brew_id: i32,
+    hop_name: String,
+    time: f32,
+    amount: String,
 }
+#[derive(Clone)]
 struct Brew {
     recipe_id: i32,
     brew_id: i32,
@@ -33,14 +47,9 @@ struct Recipe {
 }
 
 fn main() {
-    init_structs_from_sql()
-}
+    let (recipes, brews, grains, hops) = data_handler::init_structs_from_sql();
 
-fn init_structs_from_sql() {
-    let connection = rusqlite::Connection::open("assets/db.sql").unwrap();
-
-    // Get recipes from the db
-    connection.execute("SELECT * FROM recipes",());
+    yew::Renderer::<ui_handler::App>::new().render();
 }
 
 fn build_recipe_db() {
