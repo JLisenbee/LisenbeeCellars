@@ -1,47 +1,49 @@
 use std::fs::File;
 use std::io::prelude::*;
 use std::path::Path;
+use yew::Properties;
 
-#[derive(Clone)]
+#[derive(Clone, PartialEq)]
 pub struct Grain {
-    recipe_id: i32,
-    brew_id: i32,
-    grain_name: String,
-    percent: f64,
+    pub(crate) recipe_id: i32,
+    pub(crate) brew_id: i32,
+    pub(crate) grain_name: String,
+    pub(crate) percent: f64,
 }
-#[derive(Clone)]
+#[derive(Clone, PartialEq)]
 pub struct HopAddition {
-    recipe_id: i32,
-    brew_id: i32,
-    hop_name: String,
-    time: f64,
-    amount: String,
+    pub(crate) recipe_id: i32,
+    pub(crate) brew_id: i32,
+    pub(crate) hop_name: String,
+    pub(crate) time: f64,
+    pub(crate) amount: String,
 }
-#[derive(Clone)]
+#[derive(Clone, PartialEq, Properties)]
 pub struct Brew {
-    recipe_id: i32,
-    brew_id: i32,
-    brew_date: String,
-    abv_target: f64,
-    abv_actual: f64,
-    ibu_target: f64,
-    ibu_actual: f64,
-    og_target: f64,
-    og_actual: f64,
-    fg_target: f64,
-    fg_actual: f64,
-    yeast: String,
-    mash_temp: f64,
-    grain_bill: Vec<Grain>,
-    hops: Vec<HopAddition>
+    pub(crate) recipe_id: i32,
+    pub(crate) brew_id: i32,
+    pub(crate) brew_date: String,
+    pub(crate) abv_target: f64,
+    pub(crate) abv_actual: f64,
+    pub(crate) ibu_target: f64,
+    pub(crate) ibu_actual: f64,
+    pub(crate) og_target: f64,
+    pub(crate) og_actual: f64,
+    pub(crate) fg_target: f64,
+    pub(crate) fg_actual: f64,
+    pub(crate) yeast: String,
+    pub(crate) mash_temp: f64,
+    pub(crate) grain_bill: Vec<Grain>,
+    pub(crate) hops: Vec<HopAddition>
 }
+#[derive(Clone, PartialEq)]
 pub struct Recipe {
-    recipe_id: i32,
-    name: String,
-    style: String,
-    guest_recipe: bool,
-    flavor_text: String,
-    brews: Vec<Brew>
+    pub(crate) recipe_id: i32,
+    pub(crate) name: String,
+    pub(crate) style: String,
+    pub(crate) guest_recipe: bool,
+    pub(crate) flavor_text: String,
+    pub(crate) brews: Vec<Brew>
 }
 
 pub fn init_structs_from_csv() -> (Vec<Recipe>, Vec<Brew>, Vec<Grain>, Vec<HopAddition>) {
@@ -50,54 +52,14 @@ pub fn init_structs_from_csv() -> (Vec<Recipe>, Vec<Brew>, Vec<Grain>, Vec<HopAd
     let mut grains_vec: Vec<Grain> = Vec::new();
     let mut hops_vec: Vec<HopAddition> = Vec::new();
 
-    // Premake File Paths
-    let recipe_path = Path::new("assets/recipes.csv");
-    let brew_path = Path::new("assets/brews.csv");
-    let grain_path = Path::new("assets/grains.csv");
-    let hop_path = Path::new("assets/hops.csv");
-
-    // Preopen all files
-    let mut recipe_file = match File::open(&recipe_path) {
-        Ok(recipe_file) => recipe_file,
-        Err(why) => panic!("Failed to Open Recipes CSV: {}", why),
-    };
-    let mut brew_file = match File::open(&brew_path) {
-        Ok(brew_file) => brew_file,
-        Err(why) => panic!("Failed to Open Brews CSV: {}", why),
-    };
-    let mut grain_file = match File::open(&grain_path) {
-        Ok(grain_file) => grain_file,
-        Err(why) => panic!("Failed to Open Grains CSV: {}", why),
-    };
-    let mut hop_file = match File::open(&hop_path) {
-        Ok(hop_file) => hop_file,
-        Err(why) => panic!("Failed to Open Hops CSV: {}", why),
-    };
-
-    // Parse All Strings
-    let mut recipe_file_as_string = String::new();
-    match recipe_file.read_to_string(&mut recipe_file_as_string) {
-        Ok(recipe_file_as_string) => recipe_file_as_string,
-        Err(why) => panic!("Failed to Read Recipe CSV: {}", why),
-    };
-    let mut brew_file_as_string = String::new();
-    match brew_file.read_to_string(&mut brew_file_as_string) {
-        Ok(brew_file_as_string) => brew_file_as_string,
-        Err(why) => panic!("Failed to Read Brew CSV: {}", why),
-    };
-    let mut grain_file_as_string = String::new();
-    match grain_file.read_to_string(&mut grain_file_as_string) {
-        Ok(grain_file_as_string) => grain_file_as_string,
-        Err(why) => panic!("Failed to Read Grain CSV: {}", why),
-    };
-    let mut hop_file_as_string = String::new();
-    match hop_file.read_to_string(&mut hop_file_as_string) {
-        Ok(hop_file_as_string) => hop_file_as_string,
-        Err(why) => panic!("Failed to Read Hop CSV: {}", why),
-    };
+    // Preload files as strings
+    let recipe_csv_as_str = include_str!("../assets/recipes.csv");
+    let brew_csv_as_str = include_str!("../assets/brews.csv");
+    let grain_csv_as_str = include_str!("../assets/grains.csv");
+    let hop_csv_as_str = include_str!("../assets/hops.csv");
 
     // Form The Recipe structs with blank Brews vectors
-    for recipe_line_ptr in recipe_file_as_string.split("\r\n") {
+    for recipe_line_ptr in recipe_csv_as_str.split("\r\n") {
         let tokens: Vec<&str> = recipe_line_ptr.split(";").collect();
         let recipe_id: i32 = tokens[0].parse().unwrap();
         let name: String = tokens[1].parse().unwrap();
@@ -117,7 +79,7 @@ pub fn init_structs_from_csv() -> (Vec<Recipe>, Vec<Brew>, Vec<Grain>, Vec<HopAd
     }
 
     // Form The Brew structs with blank Grain and Hops vectors
-    for brew_line_ptr in brew_file_as_string.split("\r\n") {
+    for brew_line_ptr in brew_csv_as_str.lines() {
         let tokens: Vec<&str> = brew_line_ptr.split(";").collect();
         let recipe_id: i32 = tokens[0].parse().unwrap();
         let brew_id: i32 = tokens[1].parse().unwrap();
@@ -155,7 +117,7 @@ pub fn init_structs_from_csv() -> (Vec<Recipe>, Vec<Brew>, Vec<Grain>, Vec<HopAd
     }
 
     // Form The Grain structs
-    for grain_line_ptr in grain_file_as_string.split("\r\n") {
+    for grain_line_ptr in grain_csv_as_str.lines() {
         let tokens: Vec<&str> = grain_line_ptr.split(";").collect();
         let recipe_id: i32 = tokens[0].parse().unwrap();
         let brew_id: i32 = tokens[1].parse().unwrap();
@@ -171,7 +133,7 @@ pub fn init_structs_from_csv() -> (Vec<Recipe>, Vec<Brew>, Vec<Grain>, Vec<HopAd
     }
 
     // Form The Hop structs
-    for hop_line_ptr in hop_file_as_string.split("\r\n") {
+    for hop_line_ptr in hop_csv_as_str.lines() {
         let tokens: Vec<&str> = hop_line_ptr.split(";").collect();
         let recipe_id: i32 = tokens[0].parse().unwrap();
         let brew_id: i32 = tokens[1].parse().unwrap();
