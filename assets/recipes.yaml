@@ -3,7 +3,7 @@
 # Grains are in pairs of [name, percentage]
 # Hops are in triples of [name, time added, amount (X IBU or [DH] X g/gal)]
 recipes:
-  - name: WhisperingWoods
+  - name: Whispering Woods
     style: American Amber Ale
     is_guest: false
     flavor_text: Through the endless cycle of seasons, the trees always remain to remember.
