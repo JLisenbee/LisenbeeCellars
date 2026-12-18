@@ -1,0 +1,112 @@
+
+# ABV, IBU, and Gravity (Original and Final), all are in pairs of [target, actual]
+# Grains are in pairs of [name, percentage]
+# Hops are in triples of [name, time added, amount (X IBU or [DH] X g/gal)]
+recipes:
+  - name: WhisperingWoods
+    style: American Amber Ale
+    is_guest: false
+    flavor_text: Through the endless cycle of seasons, the trees always remain to remember.
+    brews:
+      - date: 1/17/2026
+        abv: [ 5.5, 5.8 ]
+        ibu: [ 36, 36 ]
+        original_gravity: [ 1.053, 1.055 ]
+        final_gravity: [ 1.011, 1.011 ]
+        yeast: US-05
+        mash_temp: 152
+        grain_bill:
+          - [ Maris Otter, 69.2 ]
+          - [ Munich, 15.4]
+          - [ Crystal 40, 7.7 ]
+          - [ Crystal 60, 3.9 ]
+          - [ Amber Malt, 3.9 ]
+        hops:
+          - [ Magnum, 60, 26.9 IBU ]
+          - [ Centennial, 15, 8.8 IBU ]
+          - [ Willamette, 0, 5.33 g/gal ]
+
+  - name: Mildly Interesting
+    style: Dark Mild
+    is_guest: false
+    flavor_text: A Refined "Session" Rather than a common "Crusher". But we're not your dad, do what you want.
+    brews:
+      - date: 11/11/2025
+        abv: [ 3.7, 3.8 ]
+        ibu: [ 16, 16 ]
+        original_gravity: [ 1.038, 1.040 ]
+        final_gravity: [ 1.010, 1.011 ]
+        yeast: S-04
+        mash_temp: 154
+        grain_bill:
+          - [ Maris Otter, 77.8 ]
+          - [ Biscuit Malt, 5.6 ]
+          - [ Carafa Special I, 5.6 ]
+          - [ Chocolate Rye, 5.6 ]
+          - [ Rye Malt, 5.6 ]
+        hops:
+          - [ Magnum, 60, 16 IBU ]
+
+  - name: Graybeard's Choice
+    style: IPA
+    is_guest: false
+    flavor_text: An Annual Request of Elder Lisenbee, and his most favored brew from the Lisenbee Basement.
+    brews:
+      - date: 5/18/2025
+        abv: [ 6.7, 6.0 ]
+        ibu: [ 49, 49 ]
+        original_gravity: [ 1.063, 1.059 ]
+        final_gravity: [ 1.012, 1.013 ]
+        yeast: US-05
+        mash_temp: 150
+        grain_bill:
+          - [ 2-Row Briess, 80.0 ]
+          - [ Flaked Oats, 10.0 ]
+          - [ Wheat Malt, 10.0 ]
+        hops:
+          - [ Magnum, 60, 7.5 IBU ]
+          - [ Citra, 60, 13.7 IBU ]
+          - [ Citra, 30, 15.1 IBU ]
+          - [ Citra, 15, 12.5 IBU ]
+          - [ Citra, 0, 5 g/gal ]
+          - [ Citra, 4, DH 14 g/gal ]
+      - date: 5/23/2026
+        abv: [ 6.8, 5.8 ]
+        ibu: [ 46, 46 ]
+        original_gravity: [ 1.066, 1.050 ]
+        final_gravity: [ 1.014, 1.006 ]
+        yeast: US-05
+        mash_temp: 154
+        grain_bill:
+          - [ 2-Row Briess, 73.3 ]
+          - [ Flaked Oats, 13.3 ]
+          - [ Wheat Malt, 13.3 ]
+        hops:
+          - [ Magnum, 60, 14.4 IBU ]
+          - [ Citra, 60, 11.5 IBU ]
+          - [ Citra, 30, 12.2 IBU ]
+          - [ Citra, 15, 10 IBU ]
+          - [ Citra, 0, 5 g/gal ]
+          - [ Citra, 4, DH 14 g/gal ]
+
+  - name: Elderstone Porter
+    style: American Porter
+    is_guest: false
+    flavor_text: Sometimes brewers need time to age to improve, just as their beers do.
+    brews:
+      - date: 4/13/2026
+        abv: [ 6.4, 6.2 ]
+        ibu: [ 36, 36 ]
+        original_gravity: [ 1.059, 1.055 ]
+        final_gravity: [ 1.013, 1.011 ]
+        yeast: US-05
+        mash_temp: 156
+        grain_bill:
+          - [ Bear Branch Pale, 71.4 ]
+          - [ Flaked Oats, 14.3 ]
+          - [ Crystal 60, 7.1 ]
+          - [ Chocolate Malt, 7.1 ]
+        hops:
+          - [ Magnum, 60, 31.1 IBU ]
+          - [ Willamette, 10, 4.4 IBU ]
+          - [ Willamette, 0, 4.67 g/gal ]
