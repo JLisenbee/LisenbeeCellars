@@ -3,6 +3,71 @@
 # Grains are in pairs of [name, percentage]
 # Hops are in triples of [name, time added, amount (X IBU or [DH] X g/gal)]
 recipes:
+  # Lamplight
+
+  # Ignorant of the Last Day
+
+  - name: German Immigrant
+    style: Blonde Ale (or "Pseudo-Pilsner")
+    is_guest: false
+    flavor_text: Twice the flavor in half the time
+    brews:
+      - date: 9/12/2026
+        abv: [ 4.7, 3.9 ]
+        ibu: [ 17, 17 ]
+        original_gravity: [ 1.043, 1.036 ]
+        final_gravity: [ 1.007, 1.006 ]
+        yeast: US-05
+        mash_temp: 152
+        grain_bill:
+          - [ Bear Branch Pale, 100.0 ]
+        hops:
+          - [ Mount Hood, 60, 13.1 IBU ]
+          - [ Mount Hood, 15, 3.9 IBU ]
+          - [ Mount Hood, 0, 2.67 g/gal ]
+
+  - name: Elderstone Porter
+    style: American Porter
+    is_guest: false
+    flavor_text: Sometimes brewers need time to age to improve, just as their beers do.
+    brews:
+      - date: 4/13/2026
+        abv: [ 6.4, 6.2 ]
+        ibu: [ 36, 36 ]
+        original_gravity: [ 1.059, 1.055 ]
+        final_gravity: [ 1.013, 1.011 ]
+        yeast: US-05
+        mash_temp: 156
+        grain_bill:
+          - [ Bear Branch Pale, 71.4 ]
+          - [ Flaked Oats, 14.3 ]
+          - [ Crystal 60, 7.1 ]
+          - [ Chocolate Malt, 7.1 ]
+        hops:
+          - [ Magnum, 60, 31.1 IBU ]
+          - [ Willamette, 10, 4.4 IBU ]
+          - [ Willamette, 0, 4.67 g/gal ]
+
+  - name: Gold Nugget
+    style: American Pale Ale
+    is_guest: false
+    flavor_text: In many cases, simple really is better
+    brews:
+      - date: 2/21/2026
+        abv: [ 5.6, 5.5 ]
+        ibu: [ 46, 46 ]
+        original_gravity: [ 1.055, 1.051 ]
+        final_gravity: [ 1.012, 1.009 ]
+        yeast: US-05
+        mash_temp: 154
+        grain_bill:
+          - [ Munich, 100.0 ]
+        hops:
+          - [ Nugget, 60, 29.5 IBU ]
+          - [ Nugget, 15, 16.6 IBU ]
+          - [ Nugget, 0, 5 g/gal ]
+          - [ Nugget, 3, DH 14 g/gal ]
+
   - name: Whispering Woods
     style: American Amber Ale
     is_guest: false
@@ -17,7 +82,7 @@ recipes:
         mash_temp: 152
         grain_bill:
           - [ Maris Otter, 69.2 ]
-          - [ Munich, 15.4]
+          - [ Munich, 15.4 ]
           - [ Crystal 40, 7.7 ]
           - [ Crystal 60, 3.9 ]
           - [ Amber Malt, 3.9 ]
@@ -46,6 +111,28 @@ recipes:
           - [ Rye Malt, 5.6 ]
         hops:
           - [ Magnum, 60, 16 IBU ]
+
+  - name: Last Embers
+    style: Smoked Amber Ale
+    is_guest: false
+    flavor_text: A campfire with the gang in a bottle
+    brews:
+      - date: 6/2/2025
+        abv: [ 6.2, 6.0 ]
+        ibu: [ 32, 32 ]
+        original_gravity: [ 1.059, 1.060 ]
+        final_gravity: [ 1.012, 1.014 ]
+        yeast: US-05
+        mash_temp: 154
+        grain_bill:
+          - [ 2-Row Briess, 52.6 ]
+          - [ Weyermann Smoked Malt, 26.3 ]
+          - [ Crystal 60, 15.8 ]
+          - [ Munich 7.6L, 5.3 ]
+        hops:
+          - [ Magnum, 60, 22.3 IBU ]
+          - [ Centennial, 15, 9.6 IBU ]
+          - [ Willamette, 0, 4 g/gal ]
 
   - name: Graybeard's Choice
     style: IPA
@@ -89,24 +176,22 @@ recipes:
           - [ Citra, 0, 5 g/gal ]
           - [ Citra, 4, DH 14 g/gal ]
 
-  - name: Elderstone Porter
+  - name: Understone Porter
     style: American Porter
     is_guest: false
-    flavor_text: Sometimes brewers need time to age to improve, just as their beers do.
+    flavor_text: Under the stone, the flickering spark of a great fire would begin
     brews:
-      - date: 4/13/2026
-        abv: [ 6.4, 6.2 ]
-        ibu: [ 36, 36 ]
-        original_gravity: [ 1.059, 1.055 ]
-        final_gravity: [ 1.013, 1.011 ]
+      - date: 4/5/2025
+        abv: [ 6.6, 5.3 ]
+        ibu: [ 31, 31 ]
+        original_gravity: [ 1.064, 1.064 ]
+        final_gravity: [ 1.014, 1.024 ]
         yeast: US-05
-        mash_temp: 156
+        mash_temp: 154
         grain_bill:
-          - [ Bear Branch Pale, 71.4 ]
-          - [ Flaked Oats, 14.3 ]
-          - [ Crystal 60, 7.1 ]
-          - [ Chocolate Malt, 7.1 ]
+          - [ 2-Row Briess, 80.0 ]
+          - [ Flaked Oats, 10.0 ]
+          - [ Chocolate Malt, 10.0 ]
         hops:
-          - [ Magnum, 60, 31.1 IBU ]
-          - [ Willamette, 10, 4.4 IBU ]
-          - [ Willamette, 0, 4.67 g/gal ]
+          - [ Magnum, 60, 27.7 IBU ]
+          - [ Fuggles, 10, 2.8 IBU ]
