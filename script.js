@@ -1,4 +1,4 @@
-import YAML from 'yaml'
+import YAML from "https://esm.sh/yaml";
 
 class Recipe {
     constructor(csv_row_input) {
@@ -50,58 +50,132 @@ class HopAddition {
     }
 }
 
-async function csv_fetch(path) {
+async function fetch_yaml(path) {
     const response = await fetch(path);
-    if (response.ok) {
-        console.log("Fetched csv at: (" + path + ") successfully!");
+    if (!response.ok) {
+        throw new Error(`Failed to fetch YAML at: ${path} (${response.status})`);
     }
-    else {
-        console.log("Failed to fetch recipes at: " + path);
-    }
-    return await response;
+    return await response.text();
 }
 
-function csv_to_obj(input_data, Class){
-    const csv_content = input_data.text()
-    const rows = csv_content.split(/\r?\n/)
+function yaml_to_html(yaml_input){
 
-    arr = []
-    for (let row = 0; row < rows.length; row++) {
-        const values = rows[row].split(';')
-        arr.push(new Class(values));
+    const beers_container = document.getElementById("beer-list");
+    for (let recipe_id = 0; recipe_id < yaml_input.recipes.length; recipe_id++) {
+        const recipe = yaml_input.recipes[recipe_id]
+        let recipe_div = document.createElement("div")
+        recipe_div.id = recipe.name.replaceAll(" ", "").replace(/\p{P}/gu, "");
+        let recipe_header = document.createElement("h2")
+        recipe_header.textContent = recipe.name
+        let recipe_style_def = document.createElement("p")
+        let recipe_style_ital = document.createElement("i")
+        recipe_style_ital.textContent = recipe.style
+        recipe_style_def.appendChild(recipe_style_ital)
+        let recipe_flavor_text = document.createElement("p")
+        let recipe_flavor_text_ital = document.createElement("i")
+        recipe_flavor_text_ital.textContent = recipe.flavor_text
+        recipe_flavor_text.appendChild(recipe_flavor_text_ital)
+        recipe_div.appendChild(recipe_header)
+        recipe_div.appendChild(recipe_style_def)
+        recipe_div.appendChild(recipe_flavor_text)
+        for (let brew_id = 0; brew_id < recipe.brews.length; brew_id++) {
+            let brew = recipe.brews[brew_id]
+            let brew_div = document.createElement("div")
+            brew_div.id = recipe.name.replaceAll(" ", "") + "_" + brew_id.toString(10)
+
+            let brew_date = document.createElement("p")
+            brew_date.textContent = "Brew Date: " + brew.date
+            brew_div.appendChild(brew_date)
+
+            let vitals_p = document.createElement("p")
+            let vitals_table = document.createElement("table")
+            let vitals_headers = document.createElement("tr")
+            vitals_headers.innerHTML = "<td><i>Measure</i></td><td><i>Actual</i></td><td><i>Expected</i></td>"
+            vitals_table.appendChild(vitals_headers)
+            const vitals_list = [
+                ["ABV", brew.abv[0], brew.abv[1]],
+                ["IBU", brew.ibu[0], brew.ibu[1]],
+                ["OG", brew.original_gravity[0], brew.original_gravity[1]],
+                ["FG", brew.final_gravity[0], brew.final_gravity[1]],
+            ]
+            for (let v_id = 0; v_id < vitals_list.length; v_id++) {
+                let vitals_row = document.createElement("tr")
+                vitals_row.innerHTML = "<td>" + vitals_list[v_id][0] + "</td><td>" + vitals_list[v_id][1] + "</td><td>" + vitals_list[v_id][2] + "</td>"
+                vitals_table.appendChild(vitals_row)
+            }
+            vitals_p.appendChild(vitals_table)
+            brew_div.appendChild(vitals_p)
+
+            // Grain Bill
+            let grain_p = document.createElement("p")
+            let grain_table = document.createElement("table")
+            let grain_table_header = document.createElement("tr")
+            grain_table_header.innerHTML = "<i>Grain Bill</i>"
+            grain_table.appendChild(grain_table_header)
+
+            for(let grain_id = 0; grain_id < brew.grain_bill.length; grain_id++) {
+                let grain_row = document.createElement("tr")
+                let grain_name = document.createElement("td")
+                let grain_percent = document.createElement("td")
+                grain_name.textContent = brew.grain_bill[grain_id][0]
+                grain_percent.textContent = brew.grain_bill[grain_id][1] + "%"
+                grain_row.appendChild(grain_name)
+                grain_row.appendChild(grain_percent)
+                grain_table.appendChild(grain_row)
+            }
+            grain_p.appendChild(grain_table)
+            brew_div.appendChild(grain_p)
+
+            // Hop Schedule
+            let hop_p = document.createElement("p")
+            let hop_table = document.createElement("table")
+            let hop_table_header = document.createElement("tr")
+            hop_table_header.innerHTML = "<i>Hop Schedule</i>"
+            hop_table.appendChild(hop_table_header)
+
+            for(let hop_id = 0; hop_id < brew.hops.length; hop_id++) {
+                let hop_row = document.createElement("tr")
+                let hop_name = document.createElement("td")
+                let hop_time = document.createElement("td")
+                let hop_amount = document.createElement("td")
+                hop_name.textContent = brew.hops[hop_id][0]
+
+                // If there's a Dry Hop, alter the duration postfix
+                if (brew.hops[hop_id][2].includes("DH")) {
+                    hop_time.textContent = "Dry Hop @ Day " + brew.hops[hop_id][1]
+                    const [_, amt, g_gal] = brew.hops[hop_id][2].split(" ")
+                    hop_amount.textContent = amt + " " + g_gal
+                }
+                else {
+                    hop_time.textContent = brew.hops[hop_id][1] + " mins"
+                    hop_amount.textContent = brew.hops[hop_id][2]
+                }
+
+                hop_row.appendChild(hop_name)
+                hop_row.appendChild(hop_time)
+                hop_row.appendChild(hop_amount)
+                hop_table.appendChild(hop_row)
+            }
+            hop_p.appendChild(hop_table)
+            brew_div.appendChild(hop_p)
+
+            recipe_div.appendChild(brew_div)
+        }
+        beers_container.appendChild(recipe_div)
+        beers_container.appendChild(document.createElement("hr"))
     }
-    return arr
 }
 
-async function init () {
-    const [recipesText, brewsText, grainsText, hopsText] = await Promise.all([
-        csv_fetch("./assets/recipes.csv"),
-        csv_fetch("./assets/brews.csv"),
-        csv_fetch("./assets/grains.csv"),
-        csv_fetch("./assets/hops.csv"),
+async function init() {
+    const [recipesYaml] = await Promise.all([
+        fetch_yaml("./assets/recipes.yaml"),
     ]);
 
-    recipes = csv_to_obj(recipesText, Recipe);
-    brews = csv_to_obj(brewsText, Brew);
-    grains = csv_to_obj(grainsText, Grain);
-    hops = csv_to_obj(hopsText, HopAddition);
-
-// Join Grains and Hops into Brews, and Brews into Recipes
-    for (i = 0; i < grains.length; i++) {
-        for (j = 0; j < brews.length; j++) {
-            print()
-        }
-    }
-    for (i = 0; i < hops.length; i++) {
-
-    }
-
-    for (i = 0; i < brews.length; i++) {
-
-    }
+    const parsed = YAML.parse(recipesYaml);
+    yaml_to_html(parsed)
 }
 
-init()
+init();
 
 // const container = document.getElementById("beer-list")
 // const beer_div = document.createElement("div")
