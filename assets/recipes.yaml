@@ -3,9 +3,69 @@
 # Grains are in pairs of [name, percentage]
 # Hops are in triples of [name, time added, amount (X IBU or [DH] X g/gal)]
 recipes:
-  # Lamplight
+  - name: Earthblood Stout
+    style: American Brown Ale
+    is_guest: false
+    flavor_text: Deep beneath the Eldest Stone lies the darker still blood of the Earth itself
+    brews:
+      - date: 12/19/2026
+        abv: [ 6.8, TBD ]
+        ibu: [ 40, TBD ]
+        original_gravity: [ 1.067, TBD ]
+        final_gravity: [ 1.015, TBD ]
+        yeast: US-05
+        mash_temp: 156
+        grain_bill:
+          - [ Bear Branch Pale, 58.1 ]
+          - [ Rye Malt, 25.8 ]
+          - [ Bairds Roasted Barley, 9.7 ]
+          - [ Crystal 60, 6.5 ]
+        hops:
+          - [ Nugget, 60, 40.3 IBU ]
 
-  # Ignorant of the Last Day
+  - name: Lamplight
+    style: American Brown Ale
+    is_guest: false
+    flavor_text: Cozy and toasty, for when that first Autumn chill hits the air.
+    brews:
+      - date: 10/12/2026
+        abv: [ 6, 5.9 ]
+        ibu: [ 25, 25 ]
+        original_gravity: [ 1.054, 1.052 ]
+        final_gravity: [ 1.010, 1.010 ]
+        yeast: US-05
+        mash_temp: 152
+        grain_bill:
+          - [ Bear Branch Pale, 76.9 ]
+          - [ Briess Special Roast, 11.5 ]
+          - [ Crystal 60, 7.7 ]
+          - [ Simpson Pale Chocolate, 3.9 ]
+        hops:
+          - [ Magnum, 60, 18.9 IBU ]
+          - [ East Kent Goldings, 15, 6.2 IBU ]
+          - [ East Kent Goldings, 0, 4.67 g/gal ]
+
+  - name: Ignorant Of The Last Day
+    style: Imperial Stout
+    is_guest: false
+    flavor_text: In Remembrance of Peoples and Experiences Past
+    brews:
+      - date: 7/18/2026
+        abv: [ 9.1, 8.9 ]
+        ibu: [ 68, 68 ]
+        original_gravity: [ 1.090, 1.083 ]
+        final_gravity: [ 1.022, 1.016 ]
+        yeast: US-05
+        mash_temp: 158
+        grain_bill:
+          - [ Bear Branch Pale, 60.2 ]
+          - [ Flaked Oats, 9.9 ]
+          - [ Pilsen Light DME, 9.9 ]
+          - [ Crystal 60, 7.5 ]
+          - [ Bairds Roasted Barley, 7.5 ]
+          - [ Simpson DRC, 5 ]
+        hops:
+          - [ Nugget, 60, 68.4 IBU ]
 
   - name: German Immigrant
     style: Blonde Ale (or "Pseudo-Pilsner")
